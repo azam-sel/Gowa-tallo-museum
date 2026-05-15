@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+  <link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Museum Virtual Gowa-Tallo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      overflow: hidden;
+      background: #420101;
+      color: white;
+    }
+
+    .slide {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: absolute;
+      top: 0;
+      left: 100%;
+      transition: 0.6s ease;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .active {
+      left: 0;
+    }
+
+    .slide h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .slide p {
+      max-width: 600px;
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    .btn {
+      margin-top: 30px;
+      padding: 12px 24px;
+      border: none;
+      background: #38bdf8;
+      color: black;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #0ea5e9;
+    }
+
+    .nav {
+      position: fixed;
+      bottom: 20px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: gray;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background: #38bdf8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Welcome Slide -->
+  <div class="slide active">
+    <h1>Museum Virtual Kerajaan Gowa-Tallo</h1>
+    <p>
+      Selamat datang di museum virtual interaktif yang akan membawa kamu menjelajahi sejarah
+      Kerajaan Gowa-Tallo. Geser atau klik untuk mulai perjalananmu.
+    </p>
+    <button class="btn" onclick="nextSlide()">Mulai</button>
+  </div>
+
+  <!-- Slide 2 (placeholder) -->
+  <!-- Slide 2 -->
+<div class="slide">
+  <div class="container">
+    
+    <!-- Kiri (Narasi) -->
+    <div class="left">
+      <h1>Sejarah Awal</h1>
+      <p>
+        Kerajaan Gowa dan Tallo awalnya merupakan dua kerajaan terpisah.
+        Setelah mengalami konflik dan perubahan kekuasaan, keduanya bersatu
+        menjadi Gowa–Tallo.
+      </p>
+      <p>
+        Persatuan ini membuat kerajaan menjadi kuat dalam bidang perdagangan
+        dan pemerintahan, hingga berkembang menjadi pusat perdagangan penting
+        di Indonesia bagian timur pada abad ke-16 hingga 17.
+      </p>
+    </div>
+
+    <!-- Kanan (Koleksi Interaktif) -->
+    <div class="right">
+      <h2>Koleksi Museum</h2>
+      <ul>
+        <li onclick="openModal('peta')">🗺️ Peta Wilayah</li>
+        <li onclick="openModal('timeline')">📜 Timeline Sejarah</li>
+        <li onclick="openModal('makassar')">🏙️ Kota Makassar</li>
+        <li onclick="openModal('pelabuhan')">⚓ Pelabuhan</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <button class="btn" onclick="nextSlide()">Next</button>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide">
+  <div class="container">
+
+    <div class="left">
+      <h1>Sultan Hasanuddin</h1>
+      <p>
+        Sultan Hasanuddin dikenal sebagai "Ayam Jantan dari Timur" karena
+        keberaniannya melawan penjajahan Belanda. Ia memimpin Kerajaan Gowa
+        dalam mempertahankan kedaulatan wilayahnya.
+      </p>
+    </div>
+
+    <div class="right">
+      <h2>Eksplor Tokoh</h2>
+      <ul>
+        <li onclick="openModal('hasanuddin')">👤 Profil Sultan</li>
+        <li onclick="openModal('julukan')">🔥 Julukan</li>
+        <li onclick="openModal('peran')">⚔️ Peran</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <button class="btn" onclick="nextSlide()">Next</button>
+</div>
+
+<!-- Slide 4 -->
+<div class="slide">
+  <div class="container">
+
+    <div class="left">
+      <h1>Budaya & Kehidupan</h1>
+      <p>
+        Masyarakat Gowa-Tallo memiliki budaya maritim yang kuat. Kehidupan
+        mereka bergantung pada perdagangan, pelayaran, dan interaksi dengan
+        berbagai bangsa.
+      </p>
+    </div>
+
+    <div class="right">
+      <h2>Eksplor Budaya</h2>
+      <ul>
+        <li onclick="openModal('rumah')">🏠 Rumah Adat</li>
+        <li onclick="openModal('pakaian')">👘 Pakaian</li>
+        <li onclick="openModal('dagang')">⚓ Perdagangan</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <button class="btn" onclick="nextSlide()">Next</button>
+</div>
+
+<!-- Slide 5 -->
+<div class="slide">
+  <div class="container">
+
+    <div class="left">
+      <h1>Perang & Konflik</h1>
+      <p>
+        Konflik antara Gowa-Tallo dan Belanda terjadi karena persaingan
+        perdagangan. Perang besar terjadi hingga akhirnya ditandatangani
+        Perjanjian Bongaya.
+      </p>
+    </div>
+
+    <div class="right">
+      <h2>Eksplor Konflik</h2>
+      <ul>
+        <li onclick="openModal('perang')">💣 Perang Makassar</li>
+        <li onclick="openModal('voc')">🏴 VOC</li>
+        <li onclick="openModal('bongaya')">📜 Perjanjian Bongaya</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <button class="btn" onclick="nextSlide()">Next</button>
+</div>
+
+<!-- Slide 6 -->
+<div class="slide">
+  <h1>Terima Kasih</h1>
+  <p>
+    Kerajaan Gowa-Tallo menjadi bukti bahwa Indonesia memiliki sejarah
+    kejayaan maritim yang luar biasa.
+  </p>
+
+  <button class="btn" onclick="goToSlide(0)">Ulangi</button>
+</div>
+
+<!-- Modal -->
+<div id="modal" class="modal" onclick="closeModal()">
+  <div class="modal-content" id="modalContent"></div>
+</div>
+
+  <!-- Navigation Dots -->
+  <div class="nav" id="nav"></div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const nav = document.getElementById('nav');
+    let current = 0;
+
+    // create dots
+    slides.forEach((_, i) => {
+      const dot = document.createElement('div');
+      dot.classList.add('dot');
+      if (i === 0) dot.classList.add('active');
+      dot.onclick = () => goToSlide(i);
+      nav.appendChild(dot);
+    });
+
+    const dots = document.querySelectorAll('.dot');
+
+    function updateSlides() {
+      slides.forEach((slide, i) => {
+        slide.style.left = (i - current) * 100 + '%';
+      });
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === current);
+      });
+    }
+
+    function nextSlide() {
+      if (current < slides.length - 1) {
+        current++;
+        updateSlides();
+      }
+    }
+
+    function prevSlide() {
+      if (current > 0) {
+        current--;
+        updateSlides();
+      }
+    }
+
+    function goToSlide(index) {
+      current = index;
+      updateSlides();
+    }
+
+    // keyboard control
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    updateSlides();
+  </script>
+
+</body>
+</html>

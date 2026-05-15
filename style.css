@@ -1,0 +1,32 @@
+.container {
+  display: flex;
+  gap: 50px;
+  align-items: center;
+}
+
+.left {
+  width: 50%;
+  text-align: left;
+}
+
+.right {
+  width: 40%;
+}
+
+.right ul {
+  list-style: none;
+}
+
+.right li {
+  margin: 12px 0;
+  padding: 12px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.right li:hover {
+  background: rgba(255,255,255,0.25);
+  transform: translateX(5px);
+}
